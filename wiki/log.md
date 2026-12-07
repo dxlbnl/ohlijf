@@ -9,6 +9,9 @@ date: 2026-04-10
 
 Append-only record of wiki modifications.
 
+## [2026-12-07] create | /interesselijst
+New `(ds)` page `/interesselijst`: interest list for the next round of the renewed headache training (new name not yet known). Name + email → Systeme.io tags `nieuwsbrief` + `interesselijst` (2344841). Photos from the OhLijf is LIVE day (May 2026): hero Robin & Aurinke walking, Robin portrait; Robin bio copied from /hohoho. Updated `routes` and `systeme-io`.
+
 ## [2026-12-07] update | /hohoho weer los, gedeelde challenge
 `/hohoho` is now the challenge on its own (no thank-you); the 301 redirect to `/bedankt-hohoho` is gone. The challenge moved into `src/lib/hohoho/HohohoChallenge.svelte` + `signup.server.ts`, used by both pages. New `tests/hohoho.test.ts`; redirect test removed. Updated `routes`.
 

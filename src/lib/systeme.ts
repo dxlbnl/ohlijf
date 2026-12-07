@@ -13,7 +13,8 @@ export type Tag =
 	| 'Pijn'
 	| 'Anders'
 	| 'meditatie-veilig anders'
-	| 'hohoho';
+	| 'hohoho'
+	| 'interesselijst';
 
 const tagMap: Record<Tag, number> = {
 	nieuwsbrief: 1076903,
@@ -24,7 +25,8 @@ const tagMap: Record<Tag, number> = {
 	Pijn: 868217,
 	Anders: 868214,
 	'meditatie-veilig anders': 2289936,
-	hohoho: 2311439
+	hohoho: 2311439,
+	interesselijst: 2344841
 };
 
 type ContactField = {
