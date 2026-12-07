@@ -20,9 +20,4 @@ test.describe('/bedankt-hohoho', () => {
 		await page.getByRole('button', { name: 'JA, IK DOE MEE!' }).click();
 		await expect(page.getByRole('status')).toContainText('Je doet mee!');
 	});
-
-	test('old address /hohoho redirects to /bedankt-hohoho', async ({ page }) => {
-		await page.goto('/hohoho');
-		await expect(page).toHaveURL(/\/bedankt-hohoho$/);
-	});
 });

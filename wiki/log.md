@@ -9,6 +9,9 @@ date: 2026-04-10
 
 Append-only record of wiki modifications.
 
+## [2026-12-07] update | /hohoho weer los, gedeelde challenge
+`/hohoho` is now the challenge on its own (no thank-you); the 301 redirect to `/bedankt-hohoho` is gone. The challenge moved into `src/lib/hohoho/HohohoChallenge.svelte` + `signup.server.ts`, used by both pages. New `tests/hohoho.test.ts`; redirect test removed. Updated `routes`.
+
 ## [2026-12-07] update | /hohoho → /bedankt-hohoho
 Moved the Game Changer thank-you page to `/bedankt-hohoho`; `/hohoho` now 301-redirects there (keeps the query string). Tags (`nieuwsbrief`, `hohoho`) and image folder `static/images/ds/hohoho/` unchanged. Test renamed to `tests/bedankt-hohoho.test.ts` with a redirect check. Updated `routes`.
 
