@@ -9,6 +9,9 @@ date: 2026-04-10
 
 Append-only record of wiki modifications.
 
+## [2026-12-07] update | /hohoho → /bedankt-hohoho
+Moved the Game Changer thank-you page to `/bedankt-hohoho`; `/hohoho` now 301-redirects there (keeps the query string). Tags (`nieuwsbrief`, `hohoho`) and image folder `static/images/ds/hohoho/` unchanged. Test renamed to `tests/bedankt-hohoho.test.ts` with a redirect check. Updated `routes`.
+
 ## [2026-11-28] update | Game Changer: knoppen naar aanbod
 All buttons on `/gamechanger` now scroll to `#aanbod`; only "Dit wil ik!" links to Systeme.io. Price shown as "199,-" (no euro sign, smaller). Updated `routes`.
 
