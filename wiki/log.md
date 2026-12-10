@@ -9,6 +9,10 @@ date: 2026-04-10
 
 Append-only record of wiki modifications.
 
+## [2026-12-10] update | /training → /voluit
+
+`/training` now 307-redirects to `/voluit` instead of `ohlijf.systeme.io/trainingen`; the menu item "Training" (`menu.yaml` and `src/lib/ds/site.ts`) points to `/voluit` too. Test added in `tests/voluit.test.ts`. Updated `routes` and `business-model`.
+
 ## [2026-12-09] create | /voluit
 
 New `(ds)` sales page `/voluit` for the renewed training **VOLUIT! naar een leven zonder pijn** (pre-sale), ported from `ohlijf.systeme.io/trainingen` (Ontmasker je Hoofdpijn); briefly built as `/new-adventure`. Robin is the only coach, Aurinke removed from copy and photos; "neurodivergent" became ADHD; live days gone; 3 months, 6 group coachings, start March 2027. Header with an uncropped photo of Robin blending into the green, no logo. One size for running text. All CTAs jump to the group-training card; its button goes to Systeme `voluit-pre27` (an expired, copied countdown there redirected to the old page, removed by Robin in Systeme). Pre-sale 770,- (or 5 x 154,-), normal price €997. Updated `routes`.

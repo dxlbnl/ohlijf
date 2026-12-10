@@ -15,4 +15,10 @@ test.describe('/voluit', () => {
 		);
 		await expect(page.locator('a[href="#aanbod"]')).toHaveCount(0);
 	});
+
+	test('/training forwards to /voluit', async ({ page }) => {
+		await page.goto('/training');
+		await expect(page).toHaveURL(/\/voluit$/);
+		await expect(page.getByRole('heading', { level: 1 })).toContainText('VOLUIT!');
+	});
 });
