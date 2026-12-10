@@ -423,9 +423,9 @@
 		</p>
 		<p><strong>Voor vrouwen die er klaar mee zijn!</strong></p>
 		<p>
-			Omdat deze vernieuwde training nog in ontwikkeling is, kun je nu alvast instappen met een
-			speciale pre-sale korting. Je bent er als eerste bij én profiteert van een extra voordelige
-			prijs.
+			Omdat deze vernieuwde training nog in ontwikkeling is, komt er een pre-sale met een speciale
+			korting. Zet je nu op de interesselijst: je bent er als eerste bij én profiteert van een extra
+			voordelige prijs.
 		</p>
 		<div class="cta"><Button variant="pop" size="lg" href={toAanbod}>Yes, ik doe mee!</Button></div>
 	</div>
