@@ -10,7 +10,7 @@
   path: /methode
 
 - label: Training
-  path: https://ohlijf.systeme.io/trainingen
+  path: /voluit
   special: true
 
 - label: Webinar

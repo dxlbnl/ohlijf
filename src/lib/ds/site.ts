@@ -4,7 +4,7 @@ import type { FooterLink, NavItem } from './types';
 export const navItems: NavItem[] = [
 	{ label: 'Podcast', path: 'https://app.springcast.fm/podcast/de-grote-vriendelijke-herstelshow' },
 	{ label: 'Methode', path: '/methode' },
-	{ label: 'Training', path: 'https://ohlijf.systeme.io/trainingen' },
+	{ label: 'Training', path: '/voluit' },
 	{ label: 'Workshop', path: '/workshop' },
 	{ label: 'Over ons', path: '/ons' },
 	{ label: 'Contact', path: '/contact' }
