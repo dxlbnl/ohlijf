@@ -9,6 +9,10 @@ date: 2026-04-10
 
 Append-only record of wiki modifications.
 
+## [2026-12-10] update | /voluit alleen interesselijst
+
+`/voluit` no longer links to the Systeme order form: the group-training price block (`#aanmelden`) shows `Prijs 970,-` and a name + email form that adds the Systeme.io tag `interesselijst` (2344841). All yellow CTAs jump to that block. Updated `routes`.
+
 ## [2026-12-10] update | /training → /voluit
 
 `/training` now 307-redirects to `/voluit` instead of `ohlijf.systeme.io/trainingen`; the menu item "Training" (`menu.yaml` and `src/lib/ds/site.ts`) points to `/voluit` too. Test added in `tests/voluit.test.ts`. Updated `routes` and `business-model`.
