@@ -1,17 +1,24 @@
 <script lang="ts">
-	import { Badge, Button, Card, Sticker } from '$lib/ds';
+	import { superForm } from 'sveltekit-superforms';
+	import { Badge, Button, Card, Input, Sticker } from '$lib/ds';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+
+	// Interesselijst (Systeme.io tag 2344841). superForm takes the initial form once.
+	// svelte-ignore state_referenced_locally
+	const { form, errors, constraints, enhance, submitting, posted } = superForm(data.form);
+	const aangemeld = $derived($posted && !$errors.email && !$errors.name);
 
 	// ---- Campagne-instellingen: pas deze aan voor een nieuwe ronde ----
-	/** Bestelformulier groepstraining, pre-sale (Systeme.io). */
-	const ctaUrl = 'https://ohlijf.systeme.io/voluit-pre27';
+	// Voor nu kun je je alleen aanmelden voor de interesselijst (geen bestelformulier).
+	// Pre-sale bestelformulier, voor later: https://ohlijf.systeme.io/voluit-pre27
 	/** VIP: eerst een kennismakingscall. */
 	const vipUrl = 'https://calendly.com/info-phts/inzicht';
-	/** Alle andere knoppen scrollen eerst naar het aanbod, zodat mensen de prijs zien. */
-	const toAanbod = '#groepstraining'; // alle 'ik doe mee'-knoppen springen naar de kaart van de groepstraining
-	// Prijzen die iemand betaalt: zonder euroteken (klinkt minder). Waarde/normale prijs: mét euroteken.
-	const normalePrijs = '€997';
-	const presalePrijs = '770,-';
-	const termijnen = '5 termijnen van 154,-';
+	/** Alle 'ik doe mee'-knoppen springen naar de prijs + aanmelding van de groepstraining. */
+	const toAanbod = '#aanmelden';
+	// Prijzen die iemand betaalt: zonder euroteken (klinkt minder).
+	const prijs = '970,-';
 	const vipPrijs = '1850,-';
 	// -------------------------------------------------------------------
 
@@ -416,9 +423,9 @@
 		</p>
 		<p><strong>Voor vrouwen die er klaar mee zijn!</strong></p>
 		<p>
-			Omdat deze vernieuwde training nog in ontwikkeling is, kun je nu alvast instappen met een
-			speciale pre-sale korting. Je bent er als eerste bij én profiteert van een extra voordelige
-			prijs.
+			Omdat deze vernieuwde training nog in ontwikkeling is, komt er een pre-sale met een speciale
+			korting. Zet je nu op de interesselijst: je bent er als eerste bij én profiteert van een extra
+			voordelige prijs.
 		</p>
 		<div class="cta"><Button variant="pop" size="lg" href={toAanbod}>Yes, ik doe mee!</Button></div>
 	</div>
@@ -456,7 +463,7 @@
 		>
 			<div class="offer__badges">
 				<Sticker tone="yellow" size="sm" tilt={-3}>Meest gekozen ⤵️</Sticker>
-				<Badge tone="green" dot>Pre-sale</Badge>
+				<Badge tone="green" dot>Interesselijst open</Badge>
 			</div>
 			<h3 id="groep-title" class="h3">VOLUIT! groepstraining</h3>
 			<p>
@@ -472,12 +479,43 @@
 			<ul class="marks marks--check offer__list">
 				{#each groepKrijg as g (g)}<li>{g}</li>{/each}
 			</ul>
-			<div class="offer__price">
-				<span>Normale prijs <s>{normalePrijs}</s></span>
-				<span class="offer__now">Pre-sale {presalePrijs}</span>
-				<span>of in {termijnen}</span>
+			<div class="offer__price offer__signup" id="aanmelden">
+				<span class="offer__now">Prijs {prijs}</span>
+				<span>
+					Meld je aan voor de interesselijst en krijg als eerste korting via de pre-sale.
+				</span>
+				{#if aangemeld}
+					<p class="offer__done" role="status">
+						<strong>Yes, je staat op de lijst!</strong> Zodra de pre-sale opengaat, hoor je het als eerste.
+					</p>
+				{:else}
+					<form method="POST" use:enhance novalidate>
+						<Input
+							label="Naam"
+							name="name"
+							autocomplete="given-name"
+							disabled={$submitting}
+							error={$errors.name}
+							bind:value={$form.name}
+							{...$constraints.name}
+						/>
+						<Input
+							label="E-mail"
+							type="email"
+							name="email"
+							autocomplete="email"
+							placeholder="jij@voorbeeld.nl"
+							disabled={$submitting}
+							error={$errors.email}
+							bind:value={$form.email}
+							{...$constraints.email}
+						/>
+						<Button type="submit" variant="pop" size="lg" block disabled={$submitting}>
+							{$submitting ? 'Even geduld…' : 'Zet me op de interesselijst!'}
+						</Button>
+					</form>
+				{/if}
 			</div>
-			<Button variant="pop" size="lg" block href={ctaUrl}>Ik wil deze transformatie</Button>
 		</Card>
 
 		<Card variant="raised" as="article" class="offer" aria-labelledby="vip-title">
@@ -831,7 +869,7 @@
 
 	/* ---------- Aanbod ---------- */
 	#aanbod,
-	:global(#groepstraining) {
+	#aanmelden {
 		scroll-margin-top: 24px;
 	}
 	.offers {
@@ -875,6 +913,23 @@
 	.offer__price--plain {
 		background: var(--green-50);
 		border-color: var(--green-200);
+	}
+	.offer__signup {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.offer__signup form {
+		min-width: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+		margin-top: var(--space-3);
+	}
+	.offer__signup form :global(.btn) {
+		white-space: normal;
+		text-align: center;
+	}
+	.offer__done {
+		margin: var(--space-2) 0 0;
 	}
 	.offer__now {
 		font-weight: var(--weight-extra);
