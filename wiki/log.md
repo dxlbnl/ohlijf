@@ -9,6 +9,10 @@ date: 2026-04-10
 
 Append-only record of wiki modifications.
 
+## [2026-12-20] update | /voluit reviews
+
+Both review sections on `/voluit` now open with a longer case (Anne before/after, Femke) followed by three short quotes, under the intro "Dit zeiden oud-deelnemers over de voorloper van VOLUIT!". Also new "Je doet zó je best, maar..." list, "(working on it!)" removed and the "Het doel?" sentence rewritten. Updated `routes`.
+
 ## [2026-12-10] update | /voluit alleen interesselijst
 
 `/voluit` no longer links to the Systeme order form: the group-training price block (`#aanmelden`) shows `Prijs 970,-` and a name + email form that adds the Systeme.io tag `interesselijst` (2344841). All yellow CTAs jump to that block. Updated `routes`.

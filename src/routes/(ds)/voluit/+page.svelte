@@ -26,70 +26,94 @@
 
 	// Gewone alinea's (geen opsomming), eerste zin vet zoals in het origineel.
 	const struggles = [
-		{
-			lead: 'Je wordt ’s ochtends al moe wakker.',
-			rest: 'Nog voordat je kind "Mamaaaa!" roept, voel je de hoofdpijn en de chaos in je hoofd. Je weet: vandaag wordt weer een dag overleven.'
-		},
-		{
-			lead: 'Je doet 100 dingen op een dag, maar je loopt altijd achter.',
-			rest: 'De was ligt nog steeds op de trap, de vaatwasser is half uitgeruimd, en je bent vergeten dat je kind morgen een spreekbeurt heeft.'
-		},
-		{
-			lead: 'Je kunt nooit echt ontspannen.',
-			rest: 'Zelfs niet op de bank. Want terwijl je ligt, voel je je schuldig over wat er nog allemaal “moet”.'
-		}
+		'Op maandag ben je al bang dat je vrijdag die verjaardag moet afzeggen vanwege je hoofdpijn.',
+		'Je wordt wakker en het eerste wat je doet, is voelen: hoeveel kan ik vandaag?',
+		"Je wil dolgraag met je kinderen spelen, maar zegt voor de zoveelste keer: 'Mama moet even liggen.'",
+		'Je hebt al zoveel geprobeerd, gelezen en uitgezocht, maar je weet nog steeds niet hoe je uit deze cirkel komt.',
+		'En zelfs op de dagen dat het goed gaat, ben je bang dat de pijn morgen weer terugkomt.'
 	];
 
-	type Quote = { name: string; klacht: string; lines: string[] };
+	// Short quote; `wanneer` says when in the training it was said.
+	type Quote = { name: string; klacht?: string; wanneer?: string; lines: string[] };
+	// Longer case that opens each review section, optionally split into before/after.
+	type Case = {
+		name: string;
+		klacht: string;
+		lines?: string[];
+		voor?: string[];
+		na?: string[];
+	};
+
+	const reviewIntro = 'Dit zeiden oud-deelnemers over de voorloper van VOLUIT!';
+
+	const case1: Case = {
+		name: 'Anne, 38',
+		klacht: 'leefde 14 jaar met rugpijn',
+		voor: [
+			"Elke dag stond ik op met pijn en dacht ik: 'Gatver, daar gaan we weer'.",
+			'Mijn rugpijn werd mijn identiteit.'
+		],
+		na: [
+			"Ruim een half jaar na de start van de training gingen mijn vriend en ik naar Madeira. Wandelen, trailrunnen: ik kon alles weer. Inmiddels train ik met plezier zo'n vijf keer in de week."
+		]
+	};
 
 	const reviews1: Quote[] = [
 		{
 			name: 'Carla',
-			klacht: 'chronische hoofdpijn',
-			lines: ["Ik ben 80% hersteld en zit nu echt goed in m'n vel!"]
-		},
-		{
-			name: 'Ellen',
-			klacht: 'chronische hoofdpijn',
+			klacht: 'chronische hoofdpijn en vermoeidheid',
+			wanneer: 'week 3 van de training',
 			lines: [
-				'Het gaat steeds beter met me. Voel mij goed en sterk.',
-				'Ben weer een gelukkig mens aan het worden.'
+				'Ik ben pas 3 weken met de training bezig en wat een effect merk ik al! De hoofdpijn is voor een groot deel opgelost, dat is een enorm verschil!'
 			]
 		},
 		{
-			name: 'Femke',
-			klacht: 'hoofdpijn, schouder- en nekpijn',
+			name: 'Susanne',
+			klacht: 'rug- en hoofdpijn',
+			wanneer: 'halverwege de training',
 			lines: [
-				'Jullie duidelijke, begrijpelijke uitleg, laagdrempelige aanpak en de humor maken het een hele fijne training. De oefeningen zijn heel prettig en geven nieuwe inzichten. Ik zit beter in mijn vel en voel me zoveel relaxter.'
+				'Ik merk heel veel verschil sinds de start van de training. Ik heb heel veel rugpijn en hoofdpijn en dat is heel veel verminderd. De angsten zijn ook heel erg ver weg!'
+			]
+		},
+		{
+			name: 'Chow Li',
+			klacht: 'zorgprofessional',
+			wanneer: 'na afloop van de training',
+			lines: [
+				"Ik ervaar een heel groot verschil met vóór de training. Alles klikte als het ware op z'n plek."
 			]
 		}
 	];
 
+	const case2: Case = {
+		name: 'Femke',
+		klacht: 'hoofdpijn, schouder- en nekpijn',
+		lines: [
+			'Afgelopen weekend vierden we ons 12,5 jarig huwelijk met een groot feest en van tevoren vond ik het best spannend. Maar dankzij één van de oefeningen heb ik alles van me afgeschreven en daarna kon ik me er echt op verheugen.',
+			'Vriendinnen zeiden op het feestje dat ik er zo ontspannen uit zag. Ik kon gewoon echt genieten.'
+		]
+	};
+
 	const reviews2: Quote[] = [
 		{
-			name: 'Oud-deelnemer',
-			klacht: 'hoofdpijn',
-			lines: ["Dit is zo'n fijne en goede training. Heeft mij veel gebracht, ik voel me 90% beter."]
-		},
-		{
-			name: 'Ellen',
+			name: 'Jet',
 			klacht: 'chronische hoofdpijn',
-			lines: [
-				'De training is met enthousiasme gemaakt en met humor wat erg prettig is. Ik ben erg blij met dit traject. Zeker aan te raden!'
-			]
-		},
-		{
-			name: 'Jet, in week 6 van de training',
-			klacht: 'chronische hoofdpijn',
+			wanneer: 'week 6 van de training',
 			lines: [
 				'Die laatste luisteroefening! Ga naar je pijn... Werkt zooo goed.',
 				'Dus ja, weer een mooie gouden sleutel in handen.'
 			]
 		},
 		{
-			name: 'Carla',
-			klacht: 'chronische hoofdpijn en vermoeidheid',
-			lines: ['Ik vind de grote hersteltraining uitstekend en geef het daarom een 10']
+			name: 'Cora',
+			lines: ['Ik heb véél meer energie dan een jaar geleden.']
+		},
+		{
+			name: 'Gaby',
+			klacht: 'migraine',
+			lines: [
+				'Ik heb het idee dat ik meer rust ervaar, meer vertrouwen heb in mijn lichaam. De triggers en prikkels durf ik nu vaker op te zoeken en dat gaat meestal goed.'
+			]
 		}
 	];
 
@@ -217,7 +241,34 @@
 		<blockquote class="quote__bubble">
 			{#each q.lines as line, i (i)}<p>{line}</p>{/each}
 		</blockquote>
-		<figcaption class="quote__who"><strong>{q.name}</strong> ({q.klacht})</figcaption>
+		<figcaption class="quote__who">
+			<strong>{q.name}</strong>{#if q.klacht}&nbsp;({q.klacht}){/if}
+			{#if q.wanneer}<span class="quote__when">{q.wanneer}</span>{/if}
+		</figcaption>
+	</figure>
+{/snippet}
+
+{#snippet reviewCase(c: Case)}
+	<figure class="case">
+		{#if c.voor && c.na}
+			<div class="case__split">
+				<blockquote class="case__part">
+					<p class="case__label case__label--voor">Vóór</p>
+					{#each c.voor as line, i (i)}<p>“{line}”</p>{/each}
+				</blockquote>
+				<blockquote class="case__part">
+					<p class="case__label case__label--na">Na</p>
+					{#each c.na as line, i (i)}<p>“{line}”</p>{/each}
+				</blockquote>
+			</div>
+		{:else}
+			<blockquote class="case__part">
+				{#each c.lines ?? [] as line, i (i)}<p>
+						{i === 0 ? '“' : ''}{line}{i === (c.lines?.length ?? 0) - 1 ? '”' : ''}
+					</p>{/each}
+			</blockquote>
+		{/if}
+		<figcaption class="case__who"><strong>{c.name}</strong> · {c.klacht}</figcaption>
 	</figure>
 {/snippet}
 
@@ -253,11 +304,16 @@
 <!-- Herkenning: tekst links, foto rechts (origineel: Robin & Aurinke lopend; nu Robin lopend) -->
 <section class="section ds-container split split--text-first">
 	<div>
-		<h2 class="h2">Je doet zó je best...</h2>
-		<p><strong>Kinderen, werk, vrienden... Maar het perfecte plaatje? Nee hoor!</strong></p>
-		<p>Als je eerlijk bent, is het ploeteren.</p>
-		<p><strong>Je hebt elke dag wel hoofdpijn. En je ADHD-hoofd loopt over...</strong></p>
-		{#each struggles as s (s.lead)}<p><strong>{s.lead}</strong> {s.rest}</p>{/each}
+		<h2 class="h2">Je doet zó je best, maar...</h2>
+		<ul class="marks marks--dot">
+			{#each struggles as s (s)}<li>{s}</li>{/each}
+		</ul>
+		<p>
+			<strong>Het is niet alleen de pijn die je leven beheerst.</strong> Het is alles wat je er omheen
+			hebt gebouwd: plan B, plan C. Pijnstillers, triggers mijden, hoofdpijndagboek. Het voortdurende
+			rekening houden met je lijf. De angst voor morgen. De teleurstelling als het weer niet lukt. Het
+			gevoel dat je steeds minder kunt, terwijl je juist zoveel wilt.
+		</p>
 		<div class="cta">
 			<Button variant="pop" size="lg" href={toAanbod}>Ik wil het anders doen</Button>
 		</div>
@@ -304,8 +360,8 @@
 				<li><strong>Het mag juist makkelijker</strong></li>
 			</ul>
 			<p>
-				Met de vernieuwde methode (working on it!) leer je anders kijken naar je pijn, vertrouwen op
-				je lijf en wat er dan gebeurt...
+				Met de vernieuwde methode leer je anders kijken naar je pijn, vertrouwen op je lijf en wat
+				er dan gebeurt...
 			</p>
 		</div>
 	</div>
@@ -314,7 +370,9 @@
 <!-- Reviews 1 -->
 <section class="section section--sunk">
 	<div class="ds-container">
-		<h2 class="h2 center-text">Oud-deelnemers over de training...</h2>
+		<p class="review-intro">{reviewIntro}</p>
+		<h2 class="h2 center-text">Oud-deelnemers over de training</h2>
+		{@render reviewCase(case1)}
 		<div class="quotes">
 			{#each reviews1 as q (q.name)}{@render quote(q)}{/each}
 		</div>
@@ -418,8 +476,8 @@
 			{#each verwachten as v (v.lead)}<li><strong>{v.lead}</strong> {v.rest}</li>{/each}
 		</ul>
 		<p>
-			<strong>Het doel?</strong> Niet een leven waarin je leert hoe je van de hoofdpijn afkomt, naar een
-			leven waarin je weer alles kunt en alles mag.
+			<strong>Het doel?</strong> Niet alleen leren hoe je van de hoofdpijn afkomt, maar een leven waarin
+			je weer alles kunt en alles mag.
 		</p>
 		<p><strong>Voor vrouwen die er klaar mee zijn!</strong></p>
 		<p>
@@ -443,8 +501,10 @@
 <!-- Reviews 2 -->
 <section class="section section--sunk">
 	<div class="ds-container">
+		<p class="review-intro">{reviewIntro}</p>
 		<h2 class="h2 center-text">Nog meer enthousiaste deelnemers</h2>
-		<div class="quotes quotes--2">
+		{@render reviewCase(case2)}
+		<div class="quotes">
 			{#each reviews2 as q, i (i)}{@render quote(q)}{/each}
 		</div>
 	</div>
@@ -716,6 +776,14 @@
 		background: var(--peach-200);
 		color: var(--ink-900);
 	}
+	.marks--dot li::before {
+		content: '';
+		top: 0.55em;
+		left: 0.45em;
+		width: 0.6em;
+		height: 0.6em;
+		background: var(--peach-500);
+	}
 	.plain {
 		list-style: none;
 		padding: 0;
@@ -837,11 +905,6 @@
 		gap: var(--space-8);
 		align-items: start;
 	}
-	.quotes--2 {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		max-width: 900px;
-		margin-inline: auto;
-	}
 	.quote {
 		margin: 0;
 		display: grid;
@@ -864,6 +927,63 @@
 		color: var(--ink-600);
 	}
 	.quote__who strong {
+		color: var(--green-700);
+	}
+	.quote__when {
+		display: block;
+		font-size: var(--text-sm);
+		font-style: italic;
+	}
+
+	/* Uitgebreide case boven de korte quotes */
+	.review-intro {
+		margin: 0 0 var(--space-2);
+		text-align: center;
+		font-family: var(--font-display);
+		font-size: clamp(22px, 2.6vw, 28px);
+		color: var(--peach-700);
+	}
+	.case {
+		max-width: 900px;
+		margin: 0 auto var(--space-10);
+		padding: clamp(24px, 4vw, 40px);
+		background: var(--white);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-md);
+		border: 1px solid var(--ink-100);
+		border-top: 6px solid var(--yellow-500);
+	}
+	.case__split {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(24px, 4vw, 48px);
+	}
+	.case__part {
+		margin: 0;
+		font-size: var(--text-lg);
+		line-height: 1.6;
+		color: var(--text-strong);
+	}
+	.case__part p {
+		margin: 0 0 var(--space-3);
+	}
+	.case__label {
+		font-weight: var(--weight-extra);
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		font-size: var(--text-sm);
+	}
+	.case__label--voor {
+		color: var(--peach-700);
+	}
+	.case__label--na {
+		color: var(--green-700);
+	}
+	.case__who {
+		margin-top: var(--space-4);
+		color: var(--ink-600);
+	}
+	.case__who strong {
 		color: var(--green-700);
 	}
 
@@ -1017,7 +1137,7 @@
 		.fit,
 		.offers,
 		.quotes,
-		.quotes--2 {
+		.case__split {
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.split__photo {
