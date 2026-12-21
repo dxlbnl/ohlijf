@@ -129,7 +129,7 @@
 
 	const groepKrijg = [
 		'6 x online groepscoaching (om de week)',
-		'12 videosessies die je zelf kijkt wanneer het jou uitkomt',
+		'Videosessies die je zelf kijkt wanneer het jou uitkomt',
 		'Meditaties, luisteroefeningen, mindset- en schrijfoefeningen',
 		'Telegram-community waar je altijd terechtkunt'
 	];
@@ -534,7 +534,7 @@
 			</ul>
 			<div class="offer__price" id="aanmelden">
 				<span class="offer__deadline">Pre-sale tot {presaleTot}</span>
-				<span>Normale prijs <s>{normalePrijs}</s></span>
+				<span>Normale prijs {normalePrijs}</span>
 				<span class="offer__now">Nu {presalePrijs}</span>
 			</div>
 			<Button variant="pop" size="lg" block href={ctaUrl}>Ja, ik meld me aan!</Button>
