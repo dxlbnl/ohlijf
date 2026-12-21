@@ -6,12 +6,10 @@ test.describe('/voluit', () => {
 		await expect(page.getByRole('heading', { level: 1 })).toContainText('VOLUIT!');
 		await expect(page.getByRole('navigation', { name: 'Hoofdmenu' })).not.toBeAttached();
 		const aanmelden = page.locator('#aanmelden');
-		await expect(aanmelden).toContainText('970,-');
-		await expect(aanmelden.getByRole('textbox', { name: 'Naam' })).toBeVisible();
-		await expect(aanmelden.getByRole('button', { name: /interesselijst/ })).toBeVisible();
+		await expect(aanmelden).toContainText('697,-');
 		await expect(page.locator('body')).not.toContainText('Aurinke');
-		// For now only the interest list: every CTA jumps to the sign-up, no order form.
-		await expect(page.locator('a[href*="systeme.io"]')).toHaveCount(0);
+		// Pre-sale: CTAs jump to the price, only the offer button goes to the order form.
+		await expect(page.locator('a[href="https://ohlijf.systeme.io/voluit-pre27"]')).toHaveCount(1);
 		await expect(page.locator('a[href="#aanmelden"]')).toHaveCount(6);
 	});
 
