@@ -9,6 +9,10 @@ date: 2026-04-10
 
 Append-only record of wiki modifications.
 
+## [2026-12-21] update | /voluit pre-sale open
+
+Pre-sale opened: the group-training price block (`#aanmelden`) shows "Pre-sale tot woensdag 23 december, 22.00 uur", normal price `970,-` struck through and `Nu 697,-`; its button "Ja, ik meld me aan!" goes to the Systeme order form `voluit-pre27` (`ctaUrl`). The interest-list form and server action were removed (load only returns `salespage: true`). Settings at the top of `+page.svelte`: `ctaUrl`, `presaleTot`, `normalePrijs`, `presalePrijs`.
+
 ## [2026-12-20] update | /voluit reviews
 
 Both review sections on `/voluit` now open with a longer case (Anne before/after, Femke) followed by three short quotes, under the intro "Dit zeiden oud-deelnemers over de voorloper van VOLUIT!". Also new "Je doet zó je best, maar..." list, "(working on it!)" removed and the "Het doel?" sentence rewritten. Updated `routes`.
